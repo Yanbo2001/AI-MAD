@@ -1,2 +1,2 @@
 # AI-MAD
-This is the data and code for the paper 'Microstructure-agnostic artificial intelligence discovers strong and ductile steels'
+AI-aided Microstructure-Agnostic alloy Design framework (AI-MAD) learns a direct composition–property mapping while bypassing explicit microstructural descriptors.
