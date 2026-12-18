@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-mad"
+version = "0.2.0"
+description = "Screening alloys for strength and ductility using chemical composition alone"
+requires-python = ">=3.11,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+packages = ["ai_mad", "ai_mad._study.configs", "ai_mad._study.data", "ai_mad._study.results.reference"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+ai_mad = "src/ai_mad"
+"ai_mad._study.configs" = "configs"
+"ai_mad._study.data" = "data"
+"ai_mad._study.results.reference" = "results/reference"
+
+[tool.setuptools.package-data]
+"ai_mad._study.configs" = ["*.yaml"]
+"ai_mad._study.data" = ["raw/*/*.xlsx", "raw/*/*.csv", "splits/*/*.csv", "processed/*/*.csv", "experimental/*.xlsx"]
+"ai_mad._study.results.reference" = ["*.csv"]
+
+[tool.setuptools.exclude-package-data]
+"ai_mad._study.data" = ["raw/*/~$*.xlsx", "experimental/~$*.xlsx"]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4,<5", "ipykernel>=6", "nbconvert>=7", "matplotlib==3.10.1"]
+test = ["pytest>=8"]
+
+[project.scripts]
+ai-mad = "ai_mad.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

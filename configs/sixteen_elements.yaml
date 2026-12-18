@@ -1,0 +1,20 @@
+system: sixteen_elements
+targets: [SDI]
+features: [Fe, Mn, Co, Cr, Ni, Mo, Nb, W, Al, Ti, Ta, B, V, C, Si, Cu]
+units: at.%
+literature: "FeMnCoCrNiMoNbWAlTiTaBVCSiCu"
+exclude_sheets: []
+measurements: {train: 2296, test: 333}
+compositions: {train: 669, test: 168}
+model:
+  feature_scales: {}
+  convolutions:
+    - {filters: 64, pool_size: 2, dropout: 0.2}
+    - {filters: 32, pool_size: 2, dropout: 0.2}
+    - {filters: 16, dropout: 0.2}
+    - {filters: 8}
+  dense: [128, 64, 32]
+fit:
+  batch_size: 32
+  patience: 500
+  lr_patience: 200

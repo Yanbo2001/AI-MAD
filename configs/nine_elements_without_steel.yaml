@@ -1,0 +1,20 @@
+system: nine_elements_without_steel
+targets: [SDI, UTS, UE]
+features: [Fe, Mn, Co, Cr, Ni, Al, Ti, C, Si]
+units: at.%
+literature: "FeMnCoCrNiAlTiCSi_without high-strength steels"
+exclude_sheets: [VCoNi]
+measurements: {train: 868, test: 111}
+compositions: {train: 320, test: 80}
+model:
+  feature_scales: {}
+  convolutions:
+    - {filters: 64, pool_size: 2, dropout: 0.2}
+    - {filters: 32, dropout: 0.2}
+    - {filters: 16, dropout: 0.2}
+    - {filters: 8}
+  dense: [64]
+fit:
+  batch_size: 32
+  patience: 1000
+  lr_patience: 400

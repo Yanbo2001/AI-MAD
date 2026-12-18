@@ -1,0 +1,21 @@
+system: steel
+targets: [SDI, UTS, UE]
+features: [C, Mn, Al, Si, Fe]
+units: wt.%
+literature: "high-strength steels"
+exclude_sheets: []
+measurements: {train: 1191, test: 182}
+compositions: {train: 266, test: 67}
+model:
+  feature_scales: {C: 10}
+  convolutions:
+    - {filters: 64, layer_norm: true}
+    - {filters: 32}
+    - {filters: 16}
+    - {filters: 8}
+    - {filters: 4}
+  dense: [128, 64, 32]
+fit:
+  batch_size: 128
+  patience: 500
+  lr_patience: null
